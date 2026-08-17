@@ -9,7 +9,9 @@ on:
 
 jobs:
   build-windows:
-    runs-on: windows-latest
+    # Qt 6.5's MSVC 2019 binaries are compatible with Visual Studio 2022.
+    # Pin the runner so a future windows-latest toolchain does not break the build.
+    runs-on: windows-2022
     
     steps:
     - name: 检出代码
