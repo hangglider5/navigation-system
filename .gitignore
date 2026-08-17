@@ -1,0 +1,30 @@
+# Operating-system metadata
+.DS_Store
+Thumbs.db
+
+# IDE and editor-local settings
+.vscode/
+.idea/
+*.user
+*.user.*
+
+# CMake and build outputs
+build/
+cmake-build-*/
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+compile_commands.json
+*.ninja
+.ninja_*
+
+# Compiled artifacts
+*.o
+*.obj
+*.a
+*.lib
+*.dll
+*.dylib
+*.so
+*.exe
+*.app/

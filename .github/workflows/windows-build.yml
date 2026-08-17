@@ -9,7 +9,9 @@ on:
 
 jobs:
   build-windows:
-    runs-on: windows-latest
+    # Qt 6.5's MSVC 2019 binaries are compatible with Visual Studio 2022.
+    # Pin the runner so a future windows-latest toolchain does not break the build.
+    runs-on: windows-2022
     
     steps:
     - name: 检出代码
@@ -86,20 +88,21 @@ jobs:
         "Navigation System v$version" | Out-File -FilePath "release/VERSION.txt" -Encoding UTF8
         
         # 创建使用说明
-        @"
-# 导航系统 Navigation System
-
-## 运行说明
-1. 双击 navigation_system.exe 启动程序
-2. 确保所有 .dll 文件与可执行文件在同一目录
-
-## 系统要求
-- Windows 10 或更高版本
-- Visual C++ Redistributable 2019 或更高版本
-
-构建版本: $version
-构建时间: $(Get-Date -Format 'yyyy-MM-dd HH:mm:ss')
-"@ | Out-File -FilePath "release/README.txt" -Encoding UTF8
+        $readme = @(
+          "# 导航系统 Navigation System"
+          ""
+          "## 运行说明"
+          "1. 双击 navigation_system.exe 启动程序"
+          "2. 确保所有 .dll 文件与可执行文件在同一目录"
+          ""
+          "## 系统要求"
+          "- Windows 10 或更高版本"
+          "- Visual C++ Redistributable 2019 或更高版本"
+          ""
+          "构建版本: $version"
+          "构建时间: $(Get-Date -Format 'yyyy-MM-dd HH:mm:ss')"
+        ) -join "`r`n"
+        $readme | Out-File -FilePath "release/README.txt" -Encoding UTF8
         
     - name: 上传构建产物
       uses: actions/upload-artifact@v4
